@@ -6,7 +6,8 @@ import {
   LineItem,
 } from './types';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+const API_BASE =
+  import.meta.env.VITE_API_BASE_URL || 'https://smartdocs-invoice-backend.onrender.com';
 
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
