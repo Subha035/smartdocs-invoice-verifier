@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.util.List;
 
-@Component
+// Demo seeding disabled; database starts empty.
 public class SeedDataInitializer implements CommandLineRunner {
 
     private final InvoiceRepository invoiceRepository;
