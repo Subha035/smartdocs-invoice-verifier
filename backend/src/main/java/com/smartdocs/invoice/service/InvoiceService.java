@@ -230,7 +230,11 @@ public class InvoiceService {
         entity.setCurrency(data.currency());
         entity.setGrossAmount(data.grossAmount());
         entity.setDiscount(data.discount());
-        entity.setSubtotal(data.subtotal());
+        BigDecimal subtotal = data.subtotal();
+        if (subtotal == null && data.total() != null && data.tax() != null) {
+            subtotal = data.total().subtract(data.tax());
+        }
+        entity.setSubtotal(subtotal);
         entity.setTax(data.tax());
         entity.setTotal(data.total());
         entity.setPaymentReference(data.paymentReference());
