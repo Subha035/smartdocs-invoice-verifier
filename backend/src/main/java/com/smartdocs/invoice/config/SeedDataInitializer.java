@@ -39,6 +39,7 @@ public class SeedDataInitializer implements CommandLineRunner {
                         new InvoiceUpdateRequest.LineItemRequest("Streetlight LED Bulbs (Box of 10)", new BigDecimal("5"), new BigDecimal("120.00"), new BigDecimal("600.00")),
                         new InvoiceUpdateRequest.LineItemRequest("Safety Cones - Reflective", new BigDecimal("20"), new BigDecimal("15.00"), new BigDecimal("300.00"))
                 ),
+                null,
                 new BigDecimal("900.00"),
                 new BigDecimal("90.00"),
                 new BigDecimal("990.00"),
@@ -61,6 +62,7 @@ public class SeedDataInitializer implements CommandLineRunner {
                 List.of(
                         new InvoiceUpdateRequest.LineItemRequest("Park Mowing & Trim - Zone A", new BigDecimal("12"), new BigDecimal("85.00"), new BigDecimal("1020.00"))
                 ),
+                null,
                 new BigDecimal("1020.00"),
                 new BigDecimal("102.00"),
                 new BigDecimal("1150.00"), // Intentional discrepancy: 1020 + 102 = 1122
