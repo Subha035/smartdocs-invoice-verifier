@@ -12,6 +12,7 @@ public record InvoiceUpdateRequest(
         String currency,
         List<LineItemRequest> lineItems,
         BigDecimal grossAmount,
+        BigDecimal discount,
         BigDecimal subtotal,
         BigDecimal tax,
         BigDecimal total,

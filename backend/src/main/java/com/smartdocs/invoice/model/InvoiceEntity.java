@@ -26,6 +26,9 @@ public class InvoiceEntity {
     private BigDecimal grossAmount;
 
     @Column(precision = 19, scale = 4)
+    private BigDecimal discount;
+
+    @Column(precision = 19, scale = 4)
     private BigDecimal subtotal;
 
     @Column(precision = 19, scale = 4)
@@ -108,6 +111,8 @@ public class InvoiceEntity {
     public void setCurrency(String currency) { this.currency = currency; }
     public BigDecimal getGrossAmount() { return grossAmount; }
     public void setGrossAmount(BigDecimal grossAmount) { this.grossAmount = grossAmount; }
+    public BigDecimal getDiscount() { return discount; }
+    public void setDiscount(BigDecimal discount) { this.discount = discount; }
     public BigDecimal getSubtotal() { return subtotal; }
     public void setSubtotal(BigDecimal subtotal) { this.subtotal = subtotal; }
     public BigDecimal getTax() { return tax; }

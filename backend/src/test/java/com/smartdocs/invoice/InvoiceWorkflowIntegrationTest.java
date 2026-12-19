@@ -61,6 +61,7 @@ class InvoiceWorkflowIntegrationTest {
                 "Northside Office Tech", "NOT-9001", "2026-11-20", "2026-12-20", "USD",
                 List.of(new InvoiceUpdateRequest.LineItemRequest("Printer Toner", new BigDecimal("2"), new BigDecimal("75.00"), new BigDecimal("150.00"))),
                 null,
+                null,
                 new BigDecimal("150.00"), new BigDecimal("15.00"), new BigDecimal("165.00"), "ACH-9001", InvoiceStatus.VERIFIED
         );
         var resA = restTemplate.postForEntity("/api/invoices/manual", reqA, InvoiceDetailResponse.class).getBody();
@@ -70,7 +71,7 @@ class InvoiceWorkflowIntegrationTest {
         // Fixture C: Missing invoiceNumber and dueDate
         var reqC = new InvoiceUpdateRequest(
                 "Harbor Cleaning Co", null, "2026-11-21", null, "USD",
-                List.of(), null, new BigDecimal("200.00"), new BigDecimal("20.00"), new BigDecimal("220.00"), null, InvoiceStatus.NEEDS_REVIEW
+                List.of(), null, null, new BigDecimal("200.00"), new BigDecimal("20.00"), new BigDecimal("220.00"), null, InvoiceStatus.NEEDS_REVIEW
         );
         var resC = restTemplate.postForEntity("/api/invoices/manual", reqC, InvoiceDetailResponse.class).getBody();
         assertNotNull(resC);
@@ -82,6 +83,7 @@ class InvoiceWorkflowIntegrationTest {
                 "Valley Fleet Repair", "VFR-12", "2026-11-22", "2026-12-22", "USD",
                 List.of(new InvoiceUpdateRequest.LineItemRequest("Brake Service", new BigDecimal("2"), new BigDecimal("100.00"), new BigDecimal("220.00"))),
                 null,
+                null,
                 new BigDecimal("200.00"), new BigDecimal("20.00"), new BigDecimal("250.00"), null, InvoiceStatus.NEEDS_REVIEW
         );
         var resD = restTemplate.postForEntity("/api/invoices/manual", reqD, InvoiceDetailResponse.class).getBody();
@@ -92,7 +94,7 @@ class InvoiceWorkflowIntegrationTest {
         // Fixture E: Exact duplicate of Fixture A (normalized vendor + invoice number)
         var reqE = new InvoiceUpdateRequest(
                 "Northside Office Tech Ltd", "not 9001", "2026-11-20", "2026-12-20", "USD",
-                List.of(), null, new BigDecimal("150.00"), new BigDecimal("15.00"), new BigDecimal("165.00"), null, InvoiceStatus.NEEDS_REVIEW
+                List.of(), null, null, new BigDecimal("150.00"), new BigDecimal("15.00"), new BigDecimal("165.00"), null, InvoiceStatus.NEEDS_REVIEW
         );
         var resE = restTemplate.postForEntity("/api/invoices/manual", reqE, InvoiceDetailResponse.class).getBody();
         assertNotNull(resE);
@@ -102,7 +104,7 @@ class InvoiceWorkflowIntegrationTest {
         // Fixture F: Near-duplicate (same total & date as A, different invoice number)
         var reqF = new InvoiceUpdateRequest(
                 "Northside Office Tech", "NOT-9002", "2026-11-20", "2026-12-20", "USD",
-                List.of(), null, new BigDecimal("150.00"), new BigDecimal("15.00"), new BigDecimal("165.00"), null, InvoiceStatus.NEEDS_REVIEW
+                List.of(), null, null, new BigDecimal("150.00"), new BigDecimal("15.00"), new BigDecimal("165.00"), null, InvoiceStatus.NEEDS_REVIEW
         );
         var resF = restTemplate.postForEntity("/api/invoices/manual", reqF, InvoiceDetailResponse.class).getBody();
         assertNotNull(resF);

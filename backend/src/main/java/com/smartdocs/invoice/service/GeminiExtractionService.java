@@ -51,6 +51,7 @@ public class GeminiExtractionService {
                 }
               ],
               "grossAmount": number or null,
+              "discount": number or null,
               "subtotal": number or null,
               "tax": number or null,
               "total": number or null,

@@ -110,17 +110,21 @@ public class ArithmeticValidationService {
             }
         }
 
-        if (hasLineItems && invoice.getGrossAmount() != null) {
-            BigDecimal grossDiff = sumOfLines.subtract(invoice.getGrossAmount()).abs();
+        if (invoice.getGrossAmount() != null && invoice.getTotal() != null) {
+            BigDecimal discount = invoice.getDiscount() != null ? invoice.getDiscount().abs() : BigDecimal.ZERO;
+            BigDecimal netFromGross = invoice.getGrossAmount().subtract(discount);
+            BigDecimal grossDiff = netFromGross.subtract(invoice.getTotal()).abs();
             if (grossDiff.compareTo(tolerance) > 0) {
                 discrepancies.add(new DiscrepancyDto(
                         "GROSS_AMOUNT_MISMATCH",
                         "grossAmount",
-                        sumOfLines,
-                        invoice.getGrossAmount(),
-                        String.format("Gross amount (%s) does not match sum of line item totals (%s, difference: %s).",
+                        invoice.getTotal(),
+                        netFromGross,
+                        String.format("Gross amount (%s) - discount (%s) = %s, which does not match invoice total (%s, difference: %s).",
                                 invoice.getGrossAmount().toPlainString(),
-                                sumOfLines.toPlainString(),
+                                discount.toPlainString(),
+                                netFromGross.toPlainString(),
+                                invoice.getTotal().toPlainString(),
                                 grossDiff.toPlainString())
                 ));
             }

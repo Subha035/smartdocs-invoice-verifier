@@ -229,6 +229,7 @@ public class InvoiceService {
         entity.setDueDate(data.dueDate());
         entity.setCurrency(data.currency());
         entity.setGrossAmount(data.grossAmount());
+        entity.setDiscount(data.discount());
         entity.setSubtotal(data.subtotal());
         entity.setTax(data.tax());
         entity.setTotal(data.total());
@@ -260,6 +261,7 @@ public class InvoiceService {
         entity.setDueDate(req.dueDate());
         entity.setCurrency(req.currency());
         entity.setGrossAmount(req.grossAmount());
+        entity.setDiscount(req.discount());
         entity.setSubtotal(req.subtotal());
         entity.setTax(req.tax());
         entity.setTotal(req.total());

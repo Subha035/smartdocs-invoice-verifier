@@ -12,6 +12,7 @@ public record ExtractedInvoiceData(
         String currency,
         List<ExtractedLineItem> lineItems,
         BigDecimal grossAmount,
+        BigDecimal discount,
         BigDecimal subtotal,
         BigDecimal tax,
         BigDecimal total,
