@@ -11,4 +11,3 @@
 
 ## Known AI Limitations
 - LLMs can hallucinate or misread numbers on blurry/low-contrast scans. Therefore, all arithmetic checks are performed deterministically in Java (`BigDecimal`), and the UI displays a clear notice that AI output must be verified against the source document.
-- **Reminder:** Attach or share the relevant Antigravity conversation transcript as required by the hiring team.

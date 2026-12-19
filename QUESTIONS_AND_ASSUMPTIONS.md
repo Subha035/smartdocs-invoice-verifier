@@ -17,4 +17,3 @@
 ## Assumptions Made
 - **Local persistence:** H2 in-memory database is used for zero-friction local evaluation, with Spring Data JPA repositories structured so PostgreSQL/MySQL can be swapped in via `application.yml`.
 - **OCR / Scanned documents:** Native PDFs use Apache PDFBox for embedded text extraction. Scanned PDFs and PNG/JPG images are sent directly to Gemini's multimodal endpoint when `GEMINI_API_KEY` is configured; when unconfigured, the app reports `OCR_NEEDED` and allows manual entry.
-- **Demo data:** Two clearly labeled synthetic demo records are seeded on startup so the dashboard is immediately inspectable.
