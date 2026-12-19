@@ -110,6 +110,22 @@ public class ArithmeticValidationService {
             }
         }
 
+        if (hasLineItems && invoice.getGrossAmount() != null) {
+            BigDecimal grossDiff = sumOfLines.subtract(invoice.getGrossAmount()).abs();
+            if (grossDiff.compareTo(tolerance) > 0) {
+                discrepancies.add(new DiscrepancyDto(
+                        "GROSS_AMOUNT_MISMATCH",
+                        "grossAmount",
+                        sumOfLines,
+                        invoice.getGrossAmount(),
+                        String.format("Gross amount (%s) does not match sum of line item totals (%s, difference: %s).",
+                                invoice.getGrossAmount().toPlainString(),
+                                sumOfLines.toPlainString(),
+                                grossDiff.toPlainString())
+                ));
+            }
+        }
+
         return new ValidationResultDto(discrepancies.isEmpty(), currency, tolerance, discrepancies);
     }
 }
