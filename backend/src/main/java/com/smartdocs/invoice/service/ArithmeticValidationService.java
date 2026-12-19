@@ -37,15 +37,28 @@ public class ArithmeticValidationService {
         boolean hasLineItems = invoice.getLineItems() != null && !invoice.getLineItems().isEmpty();
 
         if (hasLineItems) {
+            BigDecimal sumOfPreTaxLines = BigDecimal.ZERO;
             for (LineItemEntity item : invoice.getLineItems()) {
                 if (item.getLineTotal() != null) {
                     sumOfLines = sumOfLines.add(item.getLineTotal());
                 }
+                if (item.getQuantity() != null && item.getUnitPrice() != null) {
+                    sumOfPreTaxLines = sumOfPreTaxLines.add(
+                            item.getQuantity().multiply(item.getUnitPrice())
+                                    .setScale(ZERO_DECIMAL_CURRENCIES.contains(currency) ? 0 : 2, RoundingMode.HALF_UP)
+                    );
+                }
             }
 
-            boolean taxInclusiveLineItems = invoice.getSubtotal() != null && invoice.getTax() != null && invoice.getTotal() != null
+            boolean taxInclusiveWithSubtotal = invoice.getSubtotal() != null && invoice.getTax() != null && invoice.getTotal() != null
                     && sumOfLines.subtract(invoice.getTotal()).abs().compareTo(tolerance) <= 0
                     && invoice.getSubtotal().add(invoice.getTax()).subtract(invoice.getTotal()).abs().compareTo(tolerance) <= 0;
+
+            boolean taxInclusiveWithoutSubtotal = invoice.getSubtotal() == null && invoice.getTax() != null && invoice.getTotal() != null
+                    && sumOfLines.subtract(invoice.getTotal()).abs().compareTo(tolerance) <= 0
+                    && sumOfPreTaxLines.add(invoice.getTax()).subtract(invoice.getTotal()).abs().compareTo(tolerance) <= 0;
+
+            boolean taxInclusiveLineItems = taxInclusiveWithSubtotal || taxInclusiveWithoutSubtotal;
 
             for (int i = 0; i < invoice.getLineItems().size(); i++) {
                 LineItemEntity item = invoice.getLineItems().get(i);
