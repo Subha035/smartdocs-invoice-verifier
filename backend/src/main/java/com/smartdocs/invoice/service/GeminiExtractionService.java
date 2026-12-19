@@ -50,6 +50,7 @@ public class GeminiExtractionService {
                   "lineTotal": number or null
                 }
               ],
+              "grossAmount": number or null,
               "subtotal": number or null,
               "tax": number or null,
               "total": number or null,
